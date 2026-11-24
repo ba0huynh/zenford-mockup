@@ -35,7 +35,7 @@ def main():
                   issues.push([screen.id, "horizontal overflow"]);
                 for (const a of main.querySelectorAll('a[href^="#"]')) {
                   const destination = a.hash.slice(1);
-                  if (!screens.has(destination) && !["danh-muc","pre-done","main"].includes(destination))
+                  if (!screens.has(destination) && !["danh-muc","doi-chieu-pham-vi","pre-done","main"].includes(destination))
                     issues.push([screen.id, destination]);
                 }
               }
@@ -53,6 +53,11 @@ def main():
                 location.hash = code;
               });
             }""", code)
+
+        visit("danh-muc")
+        page.get_by_role("link", name="Đối chiếu phạm vi", exact=True).click()
+        page.get_by_role("heading", name="Đối chiếu phạm vi Zenford với bản HTML").wait_for()
+        assert page.locator("main tbody tr").count() == 54
 
         def minh_report():
             visit("SCR-M42-07")
