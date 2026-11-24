@@ -17,7 +17,7 @@ def main():
     assert len(inventory) == 23
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=os.getenv("ZENFORD_BROWSER", "msedge"))
-        page = browser.new_page(offline=True, reduced_motion="reduce")
+        page = browser.new_page(offline=True, reduced_motion="reduce", color_scheme="dark")
         page.set_default_timeout(5000)
         errors, requests = [], []
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -116,9 +116,11 @@ def main():
         body.locator("#payer-learner").select_option("Gia Hân")
         expect(body).to_contain_text("Đang bảo lưu")
 
-        visit("HV-21")
-        body.locator("#nightsw").click()
-        expect(portal.locator("html")).to_have_attribute("data-theme", "dark")
+        visit("SCR-M47-01")
+        expect(portal.locator(".kgrid button")).to_have_count(12)
+        for selector in ("body", ".demo", ".rail", ".top", ".c.stat"):
+            expect(portal.locator(selector).first).to_have_css("background-color", "rgb(255, 255, 255)")
+        expect(portal.locator("#page h1")).to_have_css("color", "rgb(20, 20, 20)")
         portal.locator("#langchip").click()
         portal.locator('[data-lang="ja"]').click()
         visit("HV-06")
